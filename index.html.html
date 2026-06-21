@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Auto Workshop — Multi-Brand Car Repair & Service, Agra</title>
+<meta name="description" content="Dev Auto Workshop, Agra. Multi-brand car repair, servicing, free inspection. Transparent pricing, no upsell games. Call/WhatsApp 9111103560.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1C1C1E;
+    --steel: #3A3D42;
+    --steel-light: #54585F;
+    --paper: #F2EFE9;
+    --paper-dim: #E5E0D5;
+    --orange: #FF6B1A;
+    --orange-dim: #CC551A;
+    --green: #2E7D4F;
+    --green-bg: #E8F3EC;
+    --line: rgba(28,28,30,0.12);
+    --line-dark: rgba(242,239,233,0.14);
+
+    --display: 'Oswald', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--charcoal);
+    font-family: var(--body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Texture: faint grid like graph/work-order paper ---------- */
+  .grid-texture {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    background: var(--charcoal);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+  }
+  .topbar .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topbar .loc { opacity: 0.75; }
+  .topbar .call { color: var(--orange); font-weight: 600; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    background: var(--charcoal);
+    color: var(--paper);
+    border-bottom: 4px solid var(--orange);
+  }
+  header.site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 44px; height: 44px;
+    border: 2px solid var(--orange);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--orange);
+    flex-shrink: 0;
+    transform: rotate(-3deg);
+  }
+  .brand-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-cta {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 18px;
+    border-radius: 3px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-orange { background: var(--orange); color: var(--charcoal); }
+  .btn-orange:hover { background: #ff7a30; }
+  .btn-outline { border-color: var(--paper); color: var(--paper); }
+  .btn-outline:hover { background: var(--line-dark); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #348a59; }
+
+  @media (max-width: 640px) {
+    .nav-cta .btn-outline { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--charcoal);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding: 64px 0 56px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,107,26,0.04) 0px, rgba(255,107,26,0.04) 2px, transparent 2px, transparent 18px);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: start; }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+  }
+
+  .eyebrow-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    border: 1.5px dashed var(--orange-dim);
+    padding: 6px 12px;
+    border-radius: 3px;
+    margin-bottom: 22px;
+  }
+  .eyebrow-stamp::before { content: "●"; font-size: 8px; }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(34px, 5.2vw, 56px);
+    line-height: 1.04;
+    letter-spacing: 0.005em;
+    margin-bottom: 20px;
+  }
+  h1 .accent { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(242,239,233,0.78);
+    max-width: 480px;
+    margin-bottom: 30px;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+  .btn-lg { padding: 15px 26px; font-size: 15px; }
+
+  .trust-row {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: rgba(242,239,233,0.65);
+  }
+  .trust-row span { display: flex; align-items: center; gap: 7px; }
+  .trust-row .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* ---------- Coupon / job-card hero element ---------- */
+  .coupon {
+    background: var(--paper);
+    color: var(--charcoal);
+    border-radius: 6px;
+    padding: 0;
+    position: relative;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    transform: rotate(1.5deg);
+  }
+  .coupon-top {
+    background: var(--orange);
+    color: var(--charcoal);
+    padding: 14px 20px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 6px 6px 0 0;
+  }
+  .coupon-body { padding: 22px 22px 18px; position: relative; }
+  .coupon-body h3 {
+    font-family: var(--display);
+    font-size: 26px;
+    text-transform: uppercase;
+    line-height: 1.12;
+    margin-bottom: 8px;
+  }
+  .coupon-body p { font-size: 13.5px; color: var(--steel-light); margin-bottom: 16px; }
+  .coupon-divider {
+    border-top: 2px dashed var(--line);
+    margin: 0 -22px 16px;
+    position: relative;
+  }
+  .coupon-divider::before, .coupon-divider::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 18px; height: 18px;
+    background: var(--charcoal);
+    border-radius: 50%;
+  }
+  .coupon-divider::before { left: -9px; }
+  .coupon-divider::after { right: -9px; }
+  .coupon-code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--steel-light);
+    margin-bottom: 14px;
+  }
+  .coupon-code b { color: var(--charcoal); }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 72px 0; }
+  .section-head { margin-bottom: 40px; max-width: 620px; }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange-dim);
+    margin-bottom: 10px;
+    display: block;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: clamp(26px, 3.4vw, 36px);
+    line-height: 1.1;
+  }
+  .section-desc { color: var(--steel-light); font-size: 15.5px; margin-top: 12px; }
+
+  /* ---------- Services as job-card tickets ---------- */
+  .services-section { background: var(--charcoal); color: var(--paper); }
+  .services-section .section-desc { color: rgba(242,239,233,0.65); }
+  .services-section .section-tag { color: var(--orange); }
+
+  .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 860px) { .ticket-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ticket-grid { grid-template-columns: 1fr; } }
+
+  .ticket {
+    background: var(--steel);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    padding: 22px 20px;
+    position: relative;
+  }
+  .ticket-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(242,239,233,0.4);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ticket-id .stat {
+    background: rgba(46,125,79,0.18);
+    color: #6fc794;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .ticket h3 {
+    font-family: var(--display);
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .ticket p { font-size: 13.5px; color: rgba(242,239,233,0.6); }
+
+  /* ---------- Why us — strip ---------- */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  @media (max-width: 760px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+  .why-item {
+    background: var(--paper);
+    padding: 26px 22px;
+  }
+  .why-item .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--orange-dim);
+    margin-bottom: 10px;
+  }
+  .why-item h4 {
+    font-family: var(--display);
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .why-item p { font-size: 13.5px; color: var(--steel-light); }
+
+  /* ---------- Brands strip ---------- */
+  .brands-strip {
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .brands-strip .wrap {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .brands-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--steel-light);
+    flex-shrink: 0;
+  }
+  .brand-pill {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--steel);
+    background: var(--paper-dim);
+    padding: 7px 14px;
+    border-radius: 3px;
+  }
+
+  /* ---------- Process ---------- */
+  .process-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .process-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  .process-item:last-child { border-bottom: 1px solid var(--line); }
+  .process-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--orange-dim);
+    padding-top: 2px;
+  }
+  .process-item h4 {
+    font-family: var(--display);
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .process-item p { font-size: 14.5px; color: var(--steel-light); max-width: 520px; }
+
+  /* ---------- Contact / map ---------- */
+  .contact-section { background: var(--paper-dim); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .contact-card {
+    background: var(--charcoal);
+    color: var(--paper);
+    border-radius: 6px;
+    padding: 30px 28px;
+  }
+  .contact-card h3 {
+    font-family: var(--display);
+    font-size: 20px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 0;
+    border-top: 1px solid var(--line-dark);
+    font-size: 14.5px;
+  }
+  .contact-row:first-of-type { border-top: none; }
+  .contact-row .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: rgba(242,239,233,0.45);
+    width: 90px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .contact-row a.value:hover { color: var(--orange); }
+  .contact-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+
+  .map-card {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    min-height: 320px;
+  }
+  .map-card iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--charcoal);
+    color: rgba(242,239,233,0.55);
+    padding: 28px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer .orange { color: var(--orange); }
+
+  /* ---------- Sticky mobile call bar ---------- */
+  .sticky-call {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--charcoal);
+    border-top: 2px solid var(--orange);
+    padding: 12px 16px;
+    display: none;
+    gap: 10px;
+    z-index: 50;
+  }
+  .sticky-call .btn { flex: 1; justify-content: center; }
+  @media (max-width: 640px) {
+    .sticky-call { display: flex; }
+    body { padding-bottom: 68px; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span class="loc">📍 Agra, Uttar Pradesh — All car brands serviced</span>
+      <span class="call">📞 +91 91111 03560</span>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-mark">DA</div>
+        <div>
+          <div class="brand-name">Dev Auto Workshop</div>
+          <div class="brand-sub">Multi-Brand Car Service</div>
+        </div>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-outline" href="tel:+919111103560">Call Now</a>
+        <a class="btn btn-orange" href="https://wa.me/919111103560?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20inspection%20at%20Dev%20Auto%20Workshop" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero grid-texture">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow-stamp">Now open in Agra</span>
+        <h1>Every brand. <br>One honest <span class="accent">garage.</span></h1>
+        <p class="hero-sub">Dev Auto Workshop services every make and model — with prices you see before we start, and a job card that shows exactly what was done to your car.</p>
+        <div class="hero-actions">
+          <a class="btn btn-orange btn-lg" href="https://wa.me/919111103560?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20inspection" target="_blank" rel="noopener">Book Free Inspection →</a>
+          <a class="btn btn-outline btn-lg" href="tel:+919111103560">Call 91111 03560</a>
+        </div>
+        <div class="trust-row">
+          <span><span class="dot"></span>Transparent pricing board</span>
+          <span><span class="dot"></span>All makes & models</span>
+          <span><span class="dot"></span>Photo job cards</span>
+        </div>
+      </div>
+
+      <div class="coupon">
+        <div class="coupon-top">
+          <span>Job Card #001</span>
+          <span>New Customer Offer</span>
+        </div>
+        <div class="coupon-body">
+          <h3>Free Multi-Point Inspection</h3>
+          <p>Brakes, battery, fluids, AC, suspension &amp; tyres — checked before you pay for anything.</p>
+          <div class="coupon-divider"></div>
+          <div class="coupon-code">Mention code <b>FIRSTCHECK</b> on WhatsApp</div>
+          <a class="btn btn-green" style="width:100%; justify-content:center;" href="https://wa.me/919111103560?text=Hi%2C%20I%27d%20like%20to%20claim%20the%20FIRSTCHECK%20free%20inspection%20offer" target="_blank" rel="noopener">Claim on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="brands-strip">
+    <div class="wrap">
+      <span class="brands-label">We service</span>
+      <span class="brand-pill">Maruti Suzuki</span>
+      <span class="brand-pill">Hyundai</span>
+      <span class="brand-pill">Tata</span>
+      <span class="brand-pill">Honda</span>
+      <span class="brand-pill">Mahindra</span>
+      <span class="brand-pill">Toyota</span>
+      <span class="brand-pill">Kia</span>
+      <span class="brand-pill">+ All Other Makes</span>
+    </div>
+  </div>
+
+  <section class="services-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">What we fix</span>
+        <h2>Open job cards, any vehicle</h2>
+        <p class="section-desc">From a quick check-up to full mechanical work — every job gets a written estimate before we touch the car.</p>
+      </div>
+      <div class="ticket-grid">
+        <div class="ticket">
+          <div class="ticket-id">JC-101 <span class="stat">Walk-in</span></div>
+          <h3>General Service</h3>
+          <p>Oil change, filters, fluid top-ups, full vehicle check — periodic servicing for any brand.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-id">JC-102 <span class="stat">Same day</span></div>
+          <h3>Brakes &amp; Suspension</h3>
+          <p>Pad replacement, disc/drum work, shock absorbers — safety-first diagnosis, no guesswork.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-id">JC-103 <span class="stat">On-call</span></div>
+          <h3>Battery &amp; Electrical</h3>
+          <p>Battery testing &amp; replacement, wiring faults, starting issues, dashboard warning lights.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-id">JC-104 <span class="stat">Walk-in</span></div>
+          <h3>Engine Diagnostics</h3>
+          <p>Computerised fault scanning, engine noise &amp; performance issues, tuning.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-id">JC-105 <span class="stat">Free check</span></div>
+          <h3>Pre-Purchase Inspection</h3>
+          <p>Buying a used car? Full inspection report before you finalise the deal.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-id">JC-106 <span class="stat">On-call</span></div>
+          <h3>Tyres &amp; Wheel Care</h3>
+          <p>Alignment, balancing, rotation, and tyre replacement for all vehicle sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Why Dev Auto</span>
+        <h2>No dealer mark-up. No mystery bill.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="num">01</div>
+          <h4>See the price first</h4>
+          <p>Written estimate before any work starts. No surprises at pickup.</p>
+        </div>
+        <div class="why-item">
+          <div class="num">02</div>
+          <h4>Any brand, one garage</h4>
+          <p>No need to chase brand-specific dealers across the city.</p>
+        </div>
+        <div class="why-item">
+          <div class="num">03</div>
+          <h4>Photo proof of work</h4>
+          <p>We send photos of parts replaced — see what you paid for.</p>
+        </div>
+        <div class="why-item">
+          <div class="num">04</div>
+          <h4>Service reminders</h4>
+          <p>WhatsApp ping when your next oil change or check-up is due.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--charcoal); color: var(--paper);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag" style="color: var(--orange);">How it works</span>
+        <h2>From WhatsApp to road-ready</h2>
+      </div>
+      <div class="process-list">
+        <div class="process-item" style="border-color: var(--line-dark);">
+          <div class="process-num">01</div>
+          <div>
+            <h4>Message or call</h4>
+            <p style="color: rgba(242,239,233,0.6);">Tell us the issue, or just book the free inspection — over WhatsApp or phone.</p>
+          </div>
+        </div>
+        <div class="process-item" style="border-color: var(--line-dark);">
+          <div class="process-num">02</div>
+          <div>
+            <h4>We inspect &amp; quote</h4>
+            <p style="color: rgba(242,239,233,0.6);">Full check-up, written estimate sent to you before any work begins.</p>
+          </div>
+        </div>
+        <div class="process-item" style="border-color: var(--line-dark);">
+          <div class="process-num">03</div>
+          <div>
+            <h4>You approve, we work</h4>
+            <p style="color: rgba(242,239,233,0.6);">Nothing extra gets done without your okay. Photos shared as we go.</p>
+          </div>
+        </div>
+        <div class="process-item" style="border-color: var(--line-dark);">
+          <div class="process-num">04</div>
+          <div>
+            <h4>Pick up &amp; drive</h4>
+            <p style="color: rgba(242,239,233,0.6);">Job card handed over with everything itemised. Next service date noted.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Visit or contact</span>
+        <h2>Get your car checked today</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Dev Auto Workshop</h3>
+          <div class="contact-row">
+            <span class="label">Phone</span>
+            <a class="value" href="tel:+919111103560">+91 91111 03560</a>
+          </div>
+          <div class="contact-row">
+            <span class="label">WhatsApp</span>
+            <a class="value" href="https://wa.me/919111103560" target="_blank" rel="noopener">+91 91111 03560</a>
+          </div>
+          <div class="contact-row">
+            <span class="label">Location</span>
+            <span class="value">Agra, Uttar Pradesh</span>
+          </div>
+          <div class="contact-row">
+            <span class="label">Hours</span>
+            <span class="value">Mon–Sat, 9:00 AM – 8:00 PM</span>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-orange" href="https://wa.me/919111103560?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20inspection" target="_blank" rel="noopener">Book on WhatsApp</a>
+            <a class="btn btn-outline" href="tel:+919111103560">Call Now</a>
+          </div>
+        </div>
+        <div class="map-card">
+          <iframe src="https://www.google.com/maps?q=Agra,Uttar+Pradesh&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Dev Auto Workshop location map"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <span class="orange">Dev Auto Workshop</span>, Agra. All brands serviced.</span>
+      <span>Built for trust, one job card at a time.</span>
+    </div>
+  </footer>
+
+  <div class="sticky-call">
+    <a class="btn btn-outline" href="tel:+919111103560">📞 Call</a>
+    <a class="btn btn-orange" href="https://wa.me/919111103560?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20inspection" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+
+</body>
+</html>
